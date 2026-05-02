@@ -1,65 +1,64 @@
 import Image from "next/image";
+import { lusitana } from "./fonts";
+import { Button } from "@/components/ui/ui/button";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import Link from "next/link";
+import AcmeLogo from "@/components/ui/dashboard/acme-logo";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="flex flex-col min-h-screen p-6">
+      {/* Baris 1 */}
+      <div className="bg-blue-500 h-20 rounded-lg p-4 items-end">
+        <AcmeLogo /> 
+      </div>
+      {/* Baris 2 */}
+      <div className="flex flex-col grow gap-4 mt-4 md:flex-row"> 
+        {/* Baris 2 Kolom 1 */}
+       <div className="flex flex-col bg-gray-200 md:w-2/5 rounded-lg justify-center px-6 py-10 md:px-20"> 
+        {/* Segitiga */}
+        <div className="border-b-black relative w-0 h-0 border-1-[15px] border-b-[26px] border-l-transparent border-r-transparent border-r-[15px]"></div>
+        {/* Welcome Message */}
+        <p
+          className={`${lusitana.className} text-xl md:text-3xl md:leading-normal`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <strong>Welcome to Acne</strong>. This is the example for the{" "}
+        <Link
+          href="https:nextjs.org/learn"
+          target="blank"
+          rel="noopener noreferrer"
+          className="text-blue-500 hover-underline"
           >
-            Documentation
-          </a>
+            Next.JS Learn Course
+          </Link>
+           , brough to yo by Vercel.
+        </p>
+        <Button
+          className="mt-6 self-start bg-blue-500 text-white font-bold hover:bg-blue-400"
+          variant="outline"
+          size="lg"
+        >
+          Log In <ArrowRightIcon />
+        </Button>
         </div>
-      </main>
-    </div>
+        {/* Baris 2 Kolom 2*/}
+        <div className="flex items-center p-6">
+           <Image 
+           src="/hero-desktop.png" 
+           width={1000}
+           height={760}
+           alt="Dekstop Hero Image"
+           className="hidden md:block"
+          />
+           <Image 
+           src="/hero-mobile.png" 
+           width={560}
+           height={620} 
+           alt="Mobile Hero Image"
+           className="block md:hidden"
+          />
+           </div>
+          </div>
+    </main> 
   );
 }
