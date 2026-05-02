@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/ui/button";
-import { ArrowUpIcon } from "lucide-react";
+import { ArrowUpIcon, ArrowUpLeftIcon } from "lucide-react";
 
 export default function page() {
   return (
@@ -20,7 +20,7 @@ export default function page() {
    size="icon" 
    aria-label="Submit"
    >
-    <ArrowUpIcon />
+    <ArrowUpLeftIcon />
    </Button>
   </div>
   </div>
